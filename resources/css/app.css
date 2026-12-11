@@ -1,0 +1,203 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-kofi-green: #1d9a4b;
+    --color-kofi-green-dark: #147c3b;
+    --color-kofi-green-soft: #e8f4eb;
+    --color-kofi-lime: #8bc34a;
+    --color-kofi-canvas: #f3f5f4;
+    --color-kofi-line: #e2e7e4;
+    --color-kofi-ink: #263238;
+    --color-kofi-muted: #748078;
+}
+
+:root {
+    color-scheme: light;
+    --kofi-green: #1d9a4b;
+    --kofi-green-dark: #147c3b;
+    --kofi-green-soft: #e8f4eb;
+    --kofi-lime: #8bc34a;
+    --kofi-canvas: #f3f5f4;
+    --kofi-line: #e2e7e4;
+    --kofi-ink: #263238;
+    --kofi-muted: #748078;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+body {
+    background: var(--kofi-canvas);
+    color: var(--kofi-ink);
+}
+
+.kofi-topbar {
+    background: var(--kofi-green);
+    color: white;
+}
+
+.kofi-icon-button {
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    transition: background-color 150ms ease;
+}
+
+.kofi-icon-button:hover {
+    background: rgb(255 255 255 / 14%);
+}
+
+.kofi-menu-icon {
+    display: inline-block;
+    position: relative;
+    width: 20px;
+    height: 16px;
+}
+
+.kofi-menu-icon span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 9999px;
+    background: currentColor;
+    transform-origin: center;
+    transition: top 200ms ease, transform 200ms ease, opacity 150ms ease;
+}
+
+.kofi-menu-icon span:nth-child(1) {
+    top: 1px;
+}
+
+.kofi-menu-icon span:nth-child(2) {
+    top: 7px;
+}
+
+.kofi-menu-icon span:nth-child(3) {
+    top: 13px;
+}
+
+.kofi-menu-icon.is-open span:nth-child(1) {
+    top: 7px;
+    transform: rotate(45deg);
+}
+
+.kofi-menu-icon.is-open span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.kofi-menu-icon.is-open span:nth-child(3) {
+    top: 7px;
+    transform: rotate(-45deg);
+}
+
+.kofi-nav-item {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    gap: 0.9rem;
+    border-radius: 0.6rem;
+    padding: 0.7rem 0.85rem;
+    color: #48534d;
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.kofi-nav-item:hover,
+.kofi-nav-item[aria-current="page"] {
+    background: var(--kofi-green-soft);
+    color: var(--kofi-green-dark);
+    font-weight: 600;
+}
+
+.kofi-product-tile {
+    position: relative;
+    border: 1px solid var(--kofi-line);
+    background: #fff;
+    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+    animation: kofi-content-reveal 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.kofi-product-tile:hover {
+    border-color: #9dcfac;
+    box-shadow: 0 8px 22px rgb(22 92 46 / 9%);
+    transform: translateY(-2px);
+}
+
+@keyframes kofi-content-reveal {
+    from {
+        opacity: 0;
+        top: 12px;
+    }
+
+    to {
+        opacity: 1;
+        top: 0;
+    }
+}
+
+.kofi-content-reveal {
+    position: relative;
+    animation: kofi-content-reveal 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+button:not(:disabled) {
+    transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.kofi-nav-item:active,
+button:not(:disabled):active:not(.kofi-product-tile) {
+    transform: translateY(0) scale(0.98);
+}
+
+.kofi-nav-item:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--kofi-green);
+    outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .kofi-nav-item:hover,
+    button:not(:disabled):hover:not(.kofi-product-tile) {
+        box-shadow: 0 4px 12px rgb(22 92 46 / 10%);
+        transform: translateY(-1px);
+    }
+}
+
+.no-scrollbar {
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+@media print {
+    body {
+        background: white !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
