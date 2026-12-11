@@ -72,3 +72,4 @@ Staff can submit void requests for their completed transactions. Owners and mana
 Configure production environment values and a secured MySQL database, set `APP_DEBUG=false`, use HTTPS, and do not deploy the sample credentials. Apply database changes with `php artisan migrate --force` and build assets with `npm run build`.
 
 Back up SQLite only while the application is stopped. For MySQL, use the database provider's backup or dump tooling.
+"# Kofiboss" 
